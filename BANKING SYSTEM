@@ -1,0 +1,179 @@
+my_acc = {}
+
+def menu():
+    print("      =============== SIMPLE BANKING SYSTEM ===============      ")
+    print("1.Create Account")
+    print("2.View All Accounts")
+    print("3.Search Account")
+    print("4.Update Account Details")
+    print("5.Deposit Money")
+    print("6.Withdraw Money")
+    print("7.Delete Account")
+    print("8.Exit")
+
+def create_acc():
+    try:
+     AccNum = int(input("Enter your Account number:"))
+    except ValueError:
+         print("Account number must be a number")
+         return
+
+    if AccNum in my_acc:
+        print("This account alredy exist")
+        return
+    CustomerName = (input("Enter your name:"))
+    AccounType = (input("Enter your account type(Savings/Current):"))
+    Balance = float(input("Enter your opening balance:"))
+
+    if Balance <= 0:
+        print("Opening balance cannot be negative")
+        return
+    
+    my_acc[AccNum] = {
+        "name" : CustomerName,"type" : AccounType,"balance" : Balance
+    }
+
+    print("Account created successfully")
+
+def view_acc():
+    if not my_acc:
+        print("Account not found")
+    else:
+       for AccNum, details in my_acc.items():
+            print("Account No :", AccNum)
+            print("Name       :", details["name"])
+            print("Type       :", details["type"])
+            print("Balance    :", details["balance"]) 
+
+def search_acc():
+    try:
+     acc_num = int(input("Enter Account Number: "))
+    except ValueError:
+         print("Account number must be a number")
+         return
+    if acc_num in my_acc:
+        print(my_acc[acc_num])
+    else:
+        print("Account Not Found.")
+
+def update_acc():
+    try:
+     acc_num = int(input("Enter your Account Number: "))
+    except ValueError:
+        print("Account number must be a number")
+        return
+
+    if acc_num not in my_acc:
+        print("Account Not Found.")
+        return
+    print("1. Change Name")
+    print("2. Change Account Type")
+
+    choice = int(input("Enter Choice: "))
+
+    if choice == 1:
+        my_acc[acc_num]["name"] = input("Enter New Name: ")
+        print("Name Updated Successfully.")
+    elif choice == 2:
+        my_acc[acc_num]["type"] = input("Enter New Account Type (savings/current): ")
+        print("Account Type Updated Successfully.")
+    else:
+        print("Invalid Choice")
+
+def deposit_money():
+    try:
+     acc_num = int(input("Enter Account Number:"))
+    except ValueError:
+        print("Account number must be a number")
+        return
+    if acc_num not in my_acc:
+        print("Account Not Found.")
+        return
+
+    amount =float(input("Enter the Deposit Amount:"))
+
+    if amount <= 0:
+        print("Invalid Amount.")
+        return
+    my_acc[acc_num]["balance"] += amount
+    print("Amount Deposited Successfully.")
+    print("Current Balance:", my_acc[acc_num]["balance"])
+
+def withdraw_money():
+    try:
+     acc_num = int(input("Enter Account Number:"))
+    except ValueError:
+         print("Account number must be a number")
+         return
+    if acc_num not in my_acc:
+        print("Account Not Found.")
+        return
+    amount =float(input("Enter the Withdrawal Amount:"))
+
+    if amount <= 0:
+        print("Invalid Amount.")
+        return
+
+    if amount > my_acc[acc_num]["balance"]:
+        print("Insufficient Balance.")
+    else:
+        my_acc[acc_num]["balance"] -= amount
+        print("Withdrawal Successful.")
+        print("Current Balance:", my_acc[acc_num]["balance"])
+
+
+def delete_acc():
+    try:
+     acc_num = int(input("Enter Account Number: "))
+    except ValueError:
+         print("Account number must be a number")
+         return
+
+    if acc_num not in my_acc:
+        print("Account Not Found.")
+        return
+
+    confirm = input("Are you sure? (YES/NO): ")
+
+    if confirm == "YES":
+        del my_acc[acc_num]
+        print("Account Deleted Successfully.")
+    else:
+        print("Deletion Cancelled.")
+
+def exit():
+    print("Thank You For Using Banking System ")
+
+    
+
+
+def main():
+    while True:
+      menu()
+      try:
+       choice = int(input("Enter your choice:"))
+      except ValueError:
+         print("Enter the valid choice")
+         continue
+
+      if choice == 1:
+          create_acc()
+      elif choice == 2:
+          view_acc()
+      elif choice == 3:
+          search_acc()
+      elif choice == 4:
+          update_acc()
+      elif choice == 5:
+          deposit_money()
+      elif choice == 6:
+          withdraw_money()
+      elif choice == 7:
+          delete_acc()
+      elif choice == 8:
+          exit()
+          break
+      else:
+          print("Invalid Choice")
+     
+main()
